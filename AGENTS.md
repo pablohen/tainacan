@@ -1,102 +1,18 @@
 # AGENTS.md
 
-Personal aggregator for external [Tainacan](https://tainacan.org/) (WordPress) museum APIs. No custom backend — collection data comes from museum REST endpoints in `src/utils/museums.ts`. Live site: https://tainacan.vercel.app. UI copy is **Brazilian Portuguese** (`pt-BR`).
+Personal aggregator for external [Tainacan](https://tainacan.org/) (WordPress) museum APIs. No custom backend — collection data comes from museum REST endpoints in `src/utils/museums.ts`. Live site: https://tainacan.vercel.app.
 
-## Superpowers
-
-Always use Superpowers in this repo.
-
-- Before any response or action, check whether a Superpowers skill applies. If there is even a small chance it does, invoke it and follow it.
-- **Plan gate:** Before Plan mode or writing an implementation plan, always run the brainstorming skill first. Do not plan, scaffold, or implement until the design is approved.
-- **Docs gate:** Always generate Superpowers docs on disk (not chat-only):
-  - Design: `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
-  - Plan: `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- Prefer the relevant skill over ad-hoc process, for example:
-  - brainstorming before creative / feature work **and before any plan**
-  - writing-plans before multi-step implementation
-  - systematic-debugging before fixing bugs
-  - test-driven-development when adding behavior
-  - verification-before-completion before claiming work is done
-- User instructions and this file outrank Superpowers when they conflict. Do not skip a clearly applicable skill.
-
-## Commands
-
-Package manager: **Bun**. Next.js CLI (`dev` / `build` / `start`) runs under Bun via `bun --bun`.
-
-```bash
-bun run dev              # development server
-bun run build            # production build
-bun run start            # production server
-bun run check            # typecheck + lint + test + build
-bun run typecheck        # tsc --noEmit
-bun run lint             # biome check .
-bun run test             # vitest unit tests
-bun run test:api         # live API smoke (network)
-bun run codegen:tainacan # regenerate from vendor/ OpenAPI
-bun run codegen:tainacan:sync  # fetch upstream + regenerate
-bun run astryx           # Astryx CLI (component docs, templates, theme)
-```
-
-Before claiming done: `bun run check`.
-
-Unit tests: `bun run test`. Live API smoke: `bun run test:api` (requires network).
-
-## Layout
-
-```
-src/app/           App Router pages
-src/components/    App UI (AppChrome + domain components)
-src/contexts/      Client state (e.g. FavoritesContext + localStorage)
-src/services/      Orval-generated API + tainacanMutator (pass museumId in request)
-src/schemas/       Zod schemas (API response source of truth)
-src/types/         Domain / inferred types
-src/utils/         Museum registry, image helpers
-```
-
-Path alias: `@/*` → `src/*`.
-
-## Architecture
-
-- Fetch through Orval-generated hooks in `src/services/generated/` with `request: { museumId }` and `tainacanMutator`; validate with Zod in `src/schemas/tainacan.ts`. Do not call Axios inline from components.
-- Add museums only in `src/utils/museums.ts` (no env-based API config).
-- Client lists: React Query. Item detail: server `await` then client presenter.
-- Client persistence: localStorage contexts (mirror `FavoritesContext` for similar features).
-- URL query state: `nuqs`.
-- Page shell: Astryx `AppShell` via `AppChrome` (TopNav + SideNav + content). Theme locked to light.
-- Prefer Astryx primitives from `@astryxdesign/core/*`. Discover APIs with `bun run astryx component <Name>`.
-- Biome: tabs, double quotes.
-
-## Commits
-
-When the user asks to commit, use **atomic Conventional Commits**.
-
-- One logical change per commit. Do not bundle unrelated refactors, formatting, and features.
-- Format: `type(scope): summary`
-- Types: `feat`, `fix`, `refactor`, `docs`, `style`, `chore`, `perf`, `test`, `ci`
-- Scope optional but preferred when clear (`favorites`, `museums`, `item`, `ui`, …)
-- Summary: imperative and concise; focus on why / what changed
-
-Examples:
-
-```
-feat(favorites): persist museum favorites in localStorage
-fix(item): handle missing document image gracefully
-chore: add AGENTS.md for coding agents
-```
-
-Only commit when explicitly asked. Never amend or push unless asked.
+Language: UI strings in **Brazilian Portuguese** (`pt-BR`); code, comments, and commits in English.
 
 ## Boundaries
 
-**Always**
+**Never**
 
-- Write UI strings in Brazilian Portuguese
-- Validate Tainacan API shapes with Zod
-- Match existing layout and patterns
-- Use Superpowers when a skill applies
-- Run brainstorming before any plan
-- Persist Superpowers specs and plans under `docs/superpowers/`
-- Use atomic conventional commits when committing
+- Invent museum API URLs
+- Hand-edit `src/services/generated/` — regenerate with `bun run codegen:tainacan`
+- Commit secrets or `.env` files
+- Assume the README stack is current without checking `package.json`
+- Reintroduce Tailwind, shadcn/ui, framer-motion, or direct lucide-react imports for app UI
 
 **Ask first**
 
@@ -104,13 +20,70 @@ Only commit when explicitly asked. Never amend or push unless asked.
 - Changing public routes
 - Introducing a real backend or auth
 
-**Never**
+**Before claiming done:** `bun run check` (typecheck + lint + test + build).
 
-- Invent museum API URLs
-- Commit secrets or `.env` files
-- Assume the README stack is current without checking package.json
-- Skip Superpowers when a skill clearly applies
-- Reintroduce Tailwind, shadcn/ui, framer-motion, or direct lucide-react imports for app UI
+## Superpowers
+
+Always use Superpowers skills when one applies. Repo-specific rules:
+
+- **Plan gate:** run brainstorming before Plan mode or any implementation plan; do not plan, scaffold, or implement until the design is approved.
+- **Docs on disk:** specs → `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, plans → `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`.
+- User instructions and this file outrank Superpowers when they conflict.
+
+## Commands
+
+Package manager: **Bun** (Next.js runs via `bun --bun`).
+
+```bash
+bun run dev                    # development server
+bun run build / start          # production build / server
+bun run check                  # typecheck + lint + test + build
+bun run typecheck              # tsc --noEmit
+bun run lint                   # biome check .
+bun run biome:fix              # biome auto-fix
+bun run test                   # vitest unit tests
+bun run test:api               # live API smoke (network)
+bun run codegen:tainacan       # regenerate from vendor/ OpenAPI
+bun run codegen:tainacan:sync  # fetch upstream spec + regenerate
+bun run astryx <cmd>           # Astryx CLI (components, templates, theme)
+```
+
+Lefthook pre-commit runs `biome check` on staged files.
+
+## Architecture
+
+- Fetch through Orval-generated hooks in `src/services/generated/` with `request: { museumId }` and `tainacanMutator`; validate with Zod in `src/schemas/tainacan.ts`. No inline Axios in components.
+- Add museums only in `src/utils/museums.ts` (no env-based API config).
+- Client lists: React Query. Item detail: server `await` then client presenter.
+- Client persistence: localStorage contexts (mirror `FavoritesContext`).
+- URL query state: `nuqs`.
+- Page shell: Astryx `AppShell` via `AppChrome` (TopNav + SideNav + content). Theme locked to light.
+- Prefer Astryx primitives from `@astryxdesign/core/*`.
+- Tests: colocated `*.test.ts` next to the source (vitest).
+- Biome: tabs, double quotes. Path alias `@/*` → `src/*`.
+
+## Layout
+
+```
+src/app/           App Router pages
+src/components/    App UI (AppChrome + domain components)
+src/contexts/      Client state (localStorage contexts)
+src/services/      Orval-generated API + tainacanMutator
+src/schemas/       Zod schemas (API response source of truth)
+src/types/         Domain / inferred types
+src/utils/         Museum registry, helpers
+```
+
+## Commits
+
+Only when asked. Never amend or push unless asked.
+
+Atomic Conventional Commits — one logical change each: `type(scope): imperative summary`
+Types: `feat`, `fix`, `refactor`, `docs`, `style`, `chore`, `perf`, `test`, `ci`. Example: `fix(item): handle missing document image gracefully`
+
+## Astryx
+
+Block below is auto-generated (`astryx upgrade`) — don't edit it by hand. In this repo: use `bun run astryx` for the CLI; SETUP is already done in `src/styles/globals.css`.
 
 <!-- ASTRYX:START -->
 Astryx v0.6.2 · 164 components
