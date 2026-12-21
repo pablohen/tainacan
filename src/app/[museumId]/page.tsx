@@ -20,6 +20,7 @@ import { MuseumActiveStateBar } from "@/components/MuseumActiveStateBar";
 import { MuseumFiltersPanel } from "@/components/MuseumFiltersPanel";
 import { MuseumQueryErrorBanner } from "@/components/MuseumPageStates";
 import { SearchBar } from "@/components/SearchBar";
+import { useActiveFacetLabels } from "@/hooks/useActiveFacetLabels";
 import { useActiveTaxonomyTermLabels } from "@/hooks/useActiveTaxonomyTermLabels";
 import { useDebouncedUrlSearch } from "@/hooks/useDebouncedSearch";
 import {
@@ -44,6 +45,7 @@ import {
 	removeFacetFromFilters,
 } from "@/utils/activeStateChips";
 import { checkImagePath } from "@/utils/checkImagePath";
+import { getPublishedItemCount } from "@/utils/facetOptions";
 import { sortToQueryParams } from "@/utils/itemSort";
 import { toItemViewMode } from "@/utils/itemView";
 import { getMuseumById } from "@/utils/museums";
@@ -171,6 +173,12 @@ function MuseumContent({ museumId }: { museumId: string }) {
 
 	const museum = getMuseumById(museumId);
 	const termLabels = useActiveTaxonomyTermLabels(museumId, filterDefs, filters);
+	const facetLabels = useActiveFacetLabels(
+		museumId,
+		collection,
+		filterDefs,
+		filters,
+	);
 	const activeChips = buildActiveStateChips({
 		search,
 		collectionId: collection,
@@ -179,6 +187,7 @@ function MuseumContent({ museumId }: { museumId: string }) {
 		filterDefs,
 		sort,
 		termLabels,
+		facetLabels,
 	});
 
 	const handleRemoveChip = (id: string) => {
@@ -291,6 +300,9 @@ function MuseumContent({ museumId }: { museumId: string }) {
 				) : (
 					<MuseumFiltersPanel
 						museumId={museumId}
+						collectionId={collection}
+						itemCount={getPublishedItemCount(collections, collection)}
+						facetLabels={facetLabels}
 						filters={filters}
 						filterDefs={filterDefs}
 						isLoading={isFiltersLoading}

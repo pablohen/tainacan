@@ -8,8 +8,10 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
+import { OptionsFilterControl } from "@/components/OptionsFilterControl";
 import { useListTaxonomyTerms } from "@/services/generated/taxonomies/taxonomies";
 import type { TainacanFilter, TainacanTerm } from "@/types/tainacan";
+import type { FacetLabelMap } from "@/utils/facetOptions";
 import {
 	countActiveFilters,
 	type FilterIntervalValue,
@@ -22,6 +24,10 @@ import {
 
 export type MuseumFiltersPanelProps = {
 	museumId: string;
+	collectionId: number | null;
+	/** Items in the selected collection or museum, when known. */
+	itemCount: number | null;
+	facetLabels: FacetLabelMap;
 	filters: FiltersState | null;
 	filterDefs: TainacanFilter[];
 	isLoading?: boolean;
@@ -156,6 +162,9 @@ function IntervalFilterControl({
 
 export function MuseumFiltersPanel({
 	museumId,
+	collectionId,
+	itemCount,
+	facetLabels,
 	filters,
 	filterDefs,
 	isLoading = false,
@@ -210,6 +219,23 @@ export function MuseumFiltersPanel({
 								museumId={museumId}
 								filter={filter}
 								value={value}
+								onChange={(next) =>
+									setFilterValue(filter.id, next.length > 0 ? next : null)
+								}
+							/>
+						);
+					}
+
+					if (family === "options") {
+						return (
+							<OptionsFilterControl
+								key={filter.id}
+								museumId={museumId}
+								collectionId={collectionId}
+								filter={filter}
+								itemCount={itemCount}
+								value={Array.isArray(raw) ? raw : []}
+								labels={facetLabels[String(filter.id)] ?? {}}
 								onChange={(next) =>
 									setFilterValue(filter.id, next.length > 0 ? next : null)
 								}
