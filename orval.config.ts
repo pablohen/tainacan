@@ -18,6 +18,8 @@ const schemaFilter = {
 		"term",
 		"terms",
 		"metadatum",
+		"facet_value",
+		"facets",
 	],
 };
 
@@ -44,7 +46,7 @@ export default defineConfig({
 			target: patchedApiSpec,
 			unsafeDisableValidation: true,
 			filters: {
-				tags: ["items", "collections", "filters", "taxonomies"],
+				tags: ["items", "collections", "filters", "taxonomies", "facets"],
 			},
 		},
 		output: {

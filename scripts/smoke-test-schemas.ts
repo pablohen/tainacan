@@ -6,12 +6,14 @@ import {
 	GetTaxonomyTermsResponseSchema,
 	TainacanItemSchema,
 } from "../src/schemas/tainacan";
+import { fetchFacetOptions } from "../src/services/facets";
 import { listCollections } from "../src/services/generated/collections/collections";
 import { listCollectionFilters } from "../src/services/generated/filters/filters";
 import { getItem, listItems } from "../src/services/generated/items/items";
 import { listTaxonomyTerms } from "../src/services/generated/taxonomies/taxonomies";
 import { getPaginationMeta } from "../src/services/tainacanMutator";
 import { tainacanRequestInit } from "../src/services/tainacanRequest";
+import { buildFacetParams } from "../src/utils/facetOptions";
 
 const museums = [
 	{
@@ -33,6 +35,8 @@ async function fetchJson(url: string): Promise<unknown> {
 	}
 	return res.json();
 }
+
+let testedFacetFilters = 0;
 
 for (const museum of museums) {
 	console.log(`\n=== ${museum.name} ===`);
@@ -130,6 +134,24 @@ for (const museum of museums) {
 		}
 		console.log(`listCollectionFilters (generated): ${filterData.length} ok`);
 
+		const valueListFilter = filterData.find((f) =>
+			/\\(Checkbox|Selectbox|Taginput)$/.test(f.filter_type ?? ""),
+		);
+		if (valueListFilter?.metadatum_id) {
+			const options = await fetchFacetOptions(
+				{
+					museumId: museum.id,
+					collectionId,
+					metadatumId: Number(valueListFilter.metadatum_id),
+				},
+				buildFacetParams({ search: "", withCounts: true }),
+			);
+			testedFacetFilters += 1;
+			console.log(
+				`facets (generated, ${valueListFilter.name}): ${options.length} ok`,
+			);
+		}
+
 		const taxonomyFilter = filterData.find(
 			(f) => f.filter_type?.toLowerCase().includes("taxonomy") ?? false,
 		);
@@ -154,6 +176,10 @@ for (const museum of museums) {
 			console.log(`listTaxonomyTerms (generated): ${termsData.length} ok`);
 		}
 	}
+}
+
+if (testedFacetFilters === 0) {
+	throw new Error("No Checkbox, Selectbox or Taginput filter was tested");
 }
 
 console.log("\nAll smoke tests passed.");

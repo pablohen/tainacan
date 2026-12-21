@@ -405,6 +405,26 @@ export interface Term {
 
 export type Terms = Term[];
 
+/**
+ * One value of a metadatum, with how many items have it (facets endpoint).
+ */
+export interface FacetValue {
+  /** @nullable */
+  value?: string | number | null;
+  /** @nullable */
+  label?: string | number | null;
+  /** @nullable */
+  total_items?: number | string | null;
+}
+
+/**
+ * Facet values response (GET /facets/{id}, GET /collection/{id}/facets/{id}).
+ */
+export interface Facets {
+  values?: FacetValue[];
+  last_term?: unknown;
+}
+
 export type ListItemsParams = {
   /** Limits the result set to items with a specific title */
   title?: string;

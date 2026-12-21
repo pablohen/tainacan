@@ -159,6 +159,26 @@
 				"parent_meta_id": { "type": "string" }
 			}
 		},
+		"facet_value": {
+			"type": "object",
+			"description": "One value of a metadatum, with how many items have it (facets endpoint).",
+			"properties": {
+				"value": { "type": ["string", "integer", "number", "null"] },
+				"label": { "type": ["string", "integer", "number", "null"] },
+				"total_items": { "type": ["integer", "string", "null"] }
+			}
+		},
+		"facets": {
+			"type": "object",
+			"description": "Facet values response (GET /facets/{id}, GET /collection/{id}/facets/{id}).",
+			"properties": {
+				"values": {
+					"type": "array",
+					"items": { "$ref": "#/components/schemas/facet_value" }
+				},
+				"last_term": {}
+			}
+		},
 		"filter_metadatum": {
 			"type": "object",
 			"description": "Nested metadatum summary on a filter (Filter._toArray).",

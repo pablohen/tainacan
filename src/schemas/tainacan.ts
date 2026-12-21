@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
 	Collection,
+	Facets,
 	Filter,
 	FilterMetadatum,
 	Item,
@@ -61,4 +62,5 @@ export const GetItemsResponseSchema = z.object({
 export const GetCollectionsResponseSchema = z.array(TainacanCollectionSchema);
 export const GetTaxonomiesResponseSchema = z.array(TainacanTaxonomySchema);
 export const GetFiltersResponseSchema = z.array(TainacanFilterSchema);
+export const GetFacetsResponseSchema = Facets.required({ values: true });
 export const GetTaxonomyTermsResponseSchema = z.array(TainacanTermSchema);

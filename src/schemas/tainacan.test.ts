@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	GetCollectionsResponseSchema,
+	GetFacetsResponseSchema,
 	GetItemsResponseSchema,
 } from "@/schemas/tainacan";
 
@@ -37,5 +38,20 @@ describe("GetItemsResponseSchema", () => {
 		};
 
 		expect(GetItemsResponseSchema.safeParse(response).success).toBe(true);
+	});
+});
+
+describe("GetFacetsResponseSchema", () => {
+	it("accepts the facet value types museums return", () => {
+		const values = [
+			{ value: "Localizado", label: "Localizado", total_items: 470 },
+			{ value: 1945, label: 1945, total_items: "17" },
+			{ value: "001", label: "001", total_items: null },
+			{ value: null, label: null },
+		];
+
+		expect(
+			GetFacetsResponseSchema.safeParse({ values, last_term: "" }).success,
+		).toBe(true);
 	});
 });

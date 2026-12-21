@@ -2,6 +2,7 @@ import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
 import type { z } from "zod";
 import {
 	GetCollectionsResponseSchema,
+	GetFacetsResponseSchema,
 	GetFiltersResponseSchema,
 	GetItemsResponseSchema,
 	GetTaxonomyTermsResponseSchema,
@@ -31,6 +32,9 @@ export type TainacanRequestInit = RequestInit & {
 };
 
 function getResponseSchema(url: string): z.ZodTypeAny | null {
+	if (url.includes("/facets/")) {
+		return GetFacetsResponseSchema;
+	}
 	if (/\/items\/[^/?]+/.test(url) && !url.includes("/collection/")) {
 		return TainacanItemSchema;
 	}
