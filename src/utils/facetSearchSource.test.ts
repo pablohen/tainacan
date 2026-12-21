@@ -67,7 +67,7 @@ describe("createFacetSearchSource", () => {
 		expect(fetchOptions).toHaveBeenCalledTimes(1);
 	});
 
-	it("cancels the previous request without reporting an error", async () => {
+	it("rejects a cancelled search without reporting an error", async () => {
 		const { source, fetchOptions, onStatus } = setup();
 		fetchOptions.mockImplementationOnce(
 			(_params, signal) =>
@@ -78,8 +78,16 @@ describe("createFacetSearchSource", () => {
 		const first = source.search("a");
 		const second = source.search("ab");
 		expect(fetchOptions.mock.calls[0]?.[1].aborted).toBe(true);
-		expect(await first).toEqual([]);
+		await expect(first).rejects.toThrow();
 		expect(await second).toHaveLength(1);
 		expect(onStatus).not.toHaveBeenCalledWith("error");
+	});
+
+	it("rejects when a cancelled search still gets an answer", async () => {
+		const { source, onStatus } = setup();
+		const search = source.search("a");
+		source.cancel?.();
+		await expect(search).rejects.toThrow();
+		expect(onStatus).not.toHaveBeenCalled();
 	});
 });
