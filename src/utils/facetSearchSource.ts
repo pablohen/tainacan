@@ -19,14 +19,14 @@ function toItem({ value, label, count }: FacetOption): FacetItem {
  */
 export function createFacetSearchSource({
 	fetchOptions,
-	countOnFirstPage,
+	withCounts,
 	onStatus,
 }: {
 	fetchOptions: (
 		params: Record<string, unknown>,
 		signal: AbortSignal,
 	) => Promise<FacetOption[]>;
-	countOnFirstPage: boolean;
+	withCounts: boolean;
 	onStatus: (status: FacetSourceStatus) => void;
 }): SearchSource<FacetItem> {
 	let controller: AbortController | null = null;
@@ -56,9 +56,7 @@ export function createFacetSearchSource({
 	return {
 		cancel,
 		async search(query) {
-			const items = await load(
-				buildFacetParams({ search: query, withCounts: true }),
-			);
+			const items = await load(buildFacetParams({ search: query, withCounts }));
 			if (items) onStatus("ready");
 			return items ?? [];
 		},
@@ -66,9 +64,7 @@ export function createFacetSearchSource({
 			if (firstList) {
 				cancel();
 			} else {
-				firstList = await load(
-					buildFacetParams({ search: "", withCounts: countOnFirstPage }),
-				);
+				firstList = await load(buildFacetParams({ search: "", withCounts }));
 			}
 			if (firstList) onStatus(firstList.length > 0 ? "ready" : "empty");
 			return firstList ?? [];

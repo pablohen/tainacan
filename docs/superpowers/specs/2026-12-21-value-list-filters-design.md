@@ -106,10 +106,12 @@ Item filtering uses the existing `metaquery` parameter:
 | Oi Futuro | 16,046 | 5.1 s | 4.0 s | 1.2 s |
 | Museu Histórico Nacional | 150,394 | 13.7 s | 5.8 s | 1.0 s |
 
-Single measurements. Our HTTP client gives up after 10 seconds, so the first
-page must skip counts on large collections. Size comes from the collection's
+Single measurements. The search times are for narrow terms: on Museu Histórico
+Nacional, searching "1000" took 9 to 12 s with counts and 1 s without. Our HTTP
+client gives up after 10 seconds, so both the first page and searches must skip
+counts on large collections. Size comes from the collection's
 `total_items.publish`, or the sum across collections on "Todos". If it is
-missing, request counts. Searches always request counts.
+missing, request counts.
 
 ## Changes
 
