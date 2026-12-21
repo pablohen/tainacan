@@ -305,7 +305,8 @@ function MuseumContent({ museumId }: { museumId: string }) {
 						facetLabels={facetLabels}
 						filters={filters}
 						filterDefs={filterDefs}
-						isLoading={isFiltersLoading}
+						// Value lists need the collection sizes before their first request.
+						isLoading={isFiltersLoading || isCollectionsLoading}
 						onChange={(next) => {
 							setQueryStates({
 								filters: next,
