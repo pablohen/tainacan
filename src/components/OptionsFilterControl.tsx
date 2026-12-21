@@ -91,6 +91,8 @@ function FacetTokenizer({
 			label={filter.name}
 			placeholder="Buscar valores..."
 			size="sm"
+			// The phone sheet would drop the counts and the error message.
+			presentation="popover"
 			hasEntriesOnFocus
 			hasClear
 			maxMenuItems={FACET_PAGE_SIZE}
