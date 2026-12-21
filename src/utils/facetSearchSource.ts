@@ -14,8 +14,9 @@ function toItem({ value, label, count }: FacetOption): FacetItem {
 }
 
 /**
- * Searches a filter's values on the museum's server. Never rejects: the
- * typeahead ignores failures, so they are reported through `onStatus`.
+ * Searches a filter's values on the museum's server. Failures are reported
+ * through `onStatus`, because the typeahead ignores them. Cancelled requests
+ * reject: an empty list would be kept and shown as "no results" later.
  */
 export function createFacetSearchSource({
 	fetchOptions,
@@ -45,10 +46,12 @@ export function createFacetSearchSource({
 		controller = current;
 		try {
 			const options = await fetchOptions(params, current.signal);
-			return current.signal.aborted ? null : options.map(toItem);
-		} catch {
+			current.signal.throwIfAborted();
+			return options.map(toItem);
+		} catch (error) {
 			// The API client wraps every failure, so ask the signal, not the error.
-			if (!current.signal.aborted) onStatus("error");
+			if (current.signal.aborted) throw error;
+			onStatus("error");
 			return null;
 		}
 	};
