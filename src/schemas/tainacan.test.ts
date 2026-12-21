@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { GetCollectionsResponseSchema } from "@/schemas/tainacan";
+import {
+	GetCollectionsResponseSchema,
+	GetItemsResponseSchema,
+} from "@/schemas/tainacan";
 
 describe("GetCollectionsResponseSchema", () => {
 	const collection = { id: 1, name: "Acervo", slug: "acervo" };
@@ -12,5 +15,27 @@ describe("GetCollectionsResponseSchema", () => {
 		];
 
 		expect(GetCollectionsResponseSchema.safeParse(response).success).toBe(true);
+	});
+});
+
+describe("GetItemsResponseSchema", () => {
+	const item = {
+		id: 1,
+		title: "Vaso",
+		description: "",
+		document_as_html: "",
+		metadata: {},
+	};
+
+	// Tainacan returns false when it cannot determine the document's MIME type.
+	it("accepts document_mimetype as a string or false", () => {
+		const response = {
+			items: [
+				{ ...item, document_mimetype: "image/jpeg" },
+				{ ...item, id: 2, document_mimetype: false },
+			],
+		};
+
+		expect(GetItemsResponseSchema.safeParse(response).success).toBe(true);
 	});
 });
