@@ -2120,6 +2120,111 @@
         ],
         "operationId": "listTaxonomyTerms"
       }
+    },
+    "/facets/{metadatum_id}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/facets"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WPError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "tags": [
+          "facets"
+        ],
+        "parameters": [
+          {
+            "name": "metadatum_id",
+            "in": "path",
+            "description": "Metadatum ID.",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "Metadatum ID."
+            }
+          }
+        ],
+        "operationId": "listFacets"
+      }
+    },
+    "/collection/{collection_id}/facets/{metadatum_id}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/facets"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WPError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "tags": [
+          "facets"
+        ],
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Collection ID"
+          },
+          {
+            "name": "metadatum_id",
+            "in": "path",
+            "description": "Metadatum ID.",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "Metadatum ID."
+            }
+          }
+        ],
+        "operationId": "listCollectionFacets"
+      }
     }
   },
   "security": [],
@@ -2775,56 +2880,15 @@
       },
       "facets": {
         "type": "object",
+        "description": "Facet values response (GET /facets/{id}, GET /collection/{id}/facets/{id}).",
         "properties": {
           "values": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "value": {
-                  "type": "string",
-                  "description": "Value of the facet"
-                },
-                "label": {
-                  "type": "string",
-                  "description": "Label of the facet"
-                },
-                "total_children": {
-                  "type": "string",
-                  "description": "Total of children of the facet"
-                },
-                "taxonomy": {
-                  "type": "string",
-                  "description": "Taxonomy associated with the facet, if coming from a Taxonomy metadata type. This will be the id of the taxonomy with the prefix \"tnc_col_\""
-                },
-                "taxonomy_id": {
-                  "type": "integer",
-                  "description": "Taxonomy associated with the facet, if coming from a Taxonomy metadata type."
-                },
-                "parent": {
-                  "type": "string",
-                  "description": "Parent term id, if coming from a Taxonomy metadata type that has hierarchy."
-                },
-                "total_items": {
-                  "type": "integer",
-                  "description": "Total of items of the facet"
-                },
-                "type": {
-                  "type": "string",
-                  "description": "Type of the metadatum related to the facet"
-                },
-                "hierarchy_path": {
-                  "type": "string",
-                  "description": "Hierarchy path to be appended to the facet label if it is related to a Taxonomy metadata and it has terms with hierarchy."
-                }
-              }
-            },
-            "description": "Values for the facet"
+              "$ref": "#/components/schemas/facet_value"
+            }
           },
-          "last_term": {
-            "type": "string",
-            "description": "Last term passed for pagination when Elastic Search is used."
-          }
+          "last_term": {}
         }
       },
       "reports-collection": {
@@ -4508,6 +4572,35 @@
           },
           "parent_meta_id": {
             "type": "string"
+          }
+        }
+      },
+      "facet_value": {
+        "type": "object",
+        "description": "One value of a metadatum, with how many items have it (facets endpoint).",
+        "properties": {
+          "value": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "total_items": {
+            "type": [
+              "integer",
+              "string",
+              "null"
+            ]
           }
         }
       },

@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type {
 	GetCollectionsResponseSchema,
+	GetFacetsResponseSchema,
 	GetFiltersResponseSchema,
 	GetItemsResponseSchema,
 	GetTaxonomiesResponseSchema,
@@ -27,6 +28,7 @@ export type GetCollectionsResponse = z.output<
 export type GetTaxonomiesResponse = z.output<
 	typeof GetTaxonomiesResponseSchema
 >;
+export type GetFacetsResponse = z.output<typeof GetFacetsResponseSchema>;
 export type GetFiltersResponse = z.output<typeof GetFiltersResponseSchema>;
 export type TainacanTerm = z.output<typeof TainacanTermSchema>;
 export type GetTaxonomyTermsResponse = z.output<

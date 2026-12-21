@@ -1908,6 +1908,101 @@
 				],
 				"operationId": "listTaxonomyTerms"
 			}
+		},
+		"/facets/{metadatum_id}": {
+			"get": {
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/facets"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/WPError"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found"
+					}
+				},
+				"tags": ["facets"],
+				"parameters": [
+					{
+						"name": "metadatum_id",
+						"in": "path",
+						"description": "Metadatum ID.",
+						"required": true,
+						"schema": {
+							"type": ["integer", "string"],
+							"description": "Metadatum ID."
+						}
+					}
+				],
+				"operationId": "listFacets"
+			}
+		},
+		"/collection/{collection_id}/facets/{metadatum_id}": {
+			"get": {
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/facets"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/WPError"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not Found"
+					}
+				},
+				"tags": ["facets"],
+				"parameters": [
+					{
+						"name": "collection_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Collection ID"
+					},
+					{
+						"name": "metadatum_id",
+						"in": "path",
+						"description": "Metadatum ID.",
+						"required": true,
+						"schema": {
+							"type": ["integer", "string"],
+							"description": "Metadatum ID."
+						}
+					}
+				],
+				"operationId": "listCollectionFacets"
+			}
 		}
 	}
 }

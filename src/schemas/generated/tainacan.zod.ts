@@ -199,6 +199,27 @@ export const Terms = zod.array(zod.object({
 export type Terms = zod.input<typeof Terms>;
 export type TermsOutput = zod.output<typeof Terms>;
 
+export const FacetValue = zod.object({
+  "value": zod.union([zod.string(),zod.int(),zod.number()]).nullish(),
+  "label": zod.union([zod.string(),zod.int(),zod.number()]).nullish(),
+  "total_items": zod.union([zod.int(),zod.string()]).nullish()
+}).describe('One value of a metadatum, with how many items have it (facets endpoint).')
+
+export type FacetValue = zod.input<typeof FacetValue>;
+export type FacetValueOutput = zod.output<typeof FacetValue>;
+
+export const Facets = zod.object({
+  "values": zod.array(zod.object({
+  "value": zod.union([zod.string(),zod.int(),zod.number()]).nullish(),
+  "label": zod.union([zod.string(),zod.int(),zod.number()]).nullish(),
+  "total_items": zod.union([zod.int(),zod.string()]).nullish()
+}).describe('One value of a metadatum, with how many items have it (facets endpoint).')).optional(),
+  "last_term": zod.unknown().optional()
+}).describe('Facet values response (GET /facets/{id}, GET /collection/{id}/facets/{id}).')
+
+export type Facets = zod.input<typeof Facets>;
+export type FacetsOutput = zod.output<typeof Facets>;
+
 export const FilterMetadatum = zod.object({
   "metadatum_id": zod.union([zod.int(),zod.string()]).optional(),
   "metadatum_name": zod.string().optional(),
