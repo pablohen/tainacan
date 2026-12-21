@@ -9,12 +9,12 @@ type FetchOptions = (
 
 const option: FacetOption = { value: "a", label: "A", count: 2 };
 
-function setup(countOnFirstPage = true) {
+function setup(withCounts = true) {
 	const fetchOptions = vi.fn<FetchOptions>().mockResolvedValue([option]);
 	const onStatus = vi.fn();
 	const source = createFacetSearchSource({
 		fetchOptions,
-		countOnFirstPage,
+		withCounts,
 		onStatus,
 	});
 	return { fetchOptions, onStatus, source };
@@ -29,7 +29,7 @@ describe("createFacetSearchSource", () => {
 		expect(onStatus).toHaveBeenLastCalledWith("ready");
 	});
 
-	it("leaves counts out of the first list only", async () => {
+	it("leaves counts out of searches too in large collections", async () => {
 		const { source, fetchOptions } = setup(false);
 		await source.bootstrap();
 		expect(fetchOptions.mock.lastCall?.[0]).toMatchObject({ count_items: 0 });
@@ -38,6 +38,7 @@ describe("createFacetSearchSource", () => {
 			offset: 0,
 			number: 20,
 			search: "vaso",
+			count_items: 0,
 		});
 	});
 
