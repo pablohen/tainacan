@@ -1,4 +1,5 @@
 import type { TainacanCollection, TainacanFilter } from "@/types/tainacan";
+import type { FacetLabelMap } from "@/utils/facetOptions";
 import { ITEM_SORT_OPTIONS, type ItemSort } from "@/utils/itemSort";
 import {
 	type FiltersState,
@@ -60,17 +61,26 @@ function pushFacetChips(
 	value: FilterValue,
 	def: TainacanFilter | undefined,
 	termLabels: TermLabelMap | undefined,
+	facetLabels: FacetLabelMap | undefined,
 ): void {
 	const filterName = def?.name ?? `Filtro ${filterKey}`;
 	const family = def ? getFilterFamily(def.filter_type) : null;
 
-	if (family === "taxonomy" || (family === null && Array.isArray(value))) {
+	if (
+		family === "taxonomy" ||
+		family === "options" ||
+		(family === null && Array.isArray(value))
+	) {
 		if (!Array.isArray(value) || value.length === 0) return;
 		for (const termId of value) {
 			chips.push({
 				id: `facet:${filterKey}:${termId}`,
 				kind: "facet",
-				label: `${filterName}: ${termLabel(def, termId, termLabels)}`,
+				label: `${filterName}: ${
+					family === "options"
+						? (facetLabels?.[filterKey]?.[termId] ?? termId)
+						: termLabel(def, termId, termLabels)
+				}`,
 			});
 		}
 		return;
@@ -100,6 +110,7 @@ export function buildActiveStateChips(input: {
 	filterDefs: TainacanFilter[];
 	sort: ItemSort | null;
 	termLabels?: TermLabelMap;
+	facetLabels?: FacetLabelMap;
 }): ActiveStateChip[] {
 	const chips: ActiveStateChip[] = [];
 
@@ -131,7 +142,14 @@ export function buildActiveStateChips(input: {
 		for (const key of facetKeys) {
 			const value = input.filters[key];
 			if (isEmptyFilterValue(value)) continue;
-			pushFacetChips(chips, key, value, byId.get(key), input.termLabels);
+			pushFacetChips(
+				chips,
+				key,
+				value,
+				byId.get(key),
+				input.termLabels,
+				input.facetLabels,
+			);
 		}
 	}
 

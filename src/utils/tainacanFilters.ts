@@ -18,11 +18,16 @@ export type FilterIntervalValue = z.infer<typeof FilterIntervalValueSchema>;
 export type FilterValue = z.infer<typeof FilterValueSchema>;
 export type FiltersState = z.infer<typeof FiltersStateSchema>;
 
-export type FilterFamily = "taxonomy" | "text" | "interval" | "unsupported";
+export type FilterFamily =
+	"taxonomy" | "options" | "text" | "interval" | "unsupported";
+
+/** Filter types whose choices are the metadatum's own values. */
+const VALUE_LIST_TYPES = new Set(["checkbox", "selectbox", "taginput"]);
 
 export function getFilterFamily(filterType: string): FilterFamily {
 	const type = filterType.toLowerCase();
 	if (type.includes("taxonomy")) return "taxonomy";
+	if (VALUE_LIST_TYPES.has(type.split("\\").pop() ?? "")) return "options";
 	if (
 		type.includes("numeric_interval") ||
 		type.includes("date_interval") ||
@@ -81,6 +86,7 @@ export function countActiveFilters(filters: FiltersState | null): number {
 function valueMatchesFamily(family: FilterFamily, value: FilterValue): boolean {
 	switch (family) {
 		case "taxonomy":
+		case "options":
 			return (
 				Array.isArray(value) &&
 				value.length > 0 &&
@@ -152,6 +158,11 @@ export function buildFilterQueryParams(
 
 		const metadatumId = getMetadatumId(def);
 		if (metadatumId === null) continue;
+
+		if (family === "options" && Array.isArray(value)) {
+			metaquery.push({ key: metadatumId, value, compare: "IN" });
+			continue;
+		}
 
 		if (family === "text" && typeof value === "string") {
 			metaquery.push({
