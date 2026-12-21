@@ -2,15 +2,6 @@ import type { Museum } from "@/types/Museum";
 
 export const museums: Museum[] = [
 	{
-		id: "major-jose-levy-sobrinho",
-		title: "Major José Levy Sobrinho",
-		link: "https://www.limeira.sp.gov.br/museu",
-		url: "museu/major-jose-levy-sobrinho",
-		description:
-			"Fruto de uma parceria com a equipe gestora do Projeto Tainacan (ferramenta de código aberto voltada à gestão de acervos culturais desenvolvida pela Universidade Federal de Goiás, Universidade de Brasília e Instituto Brasileiro de Informação em Ciência e Tecnologia com fomento do Instituto Brasileiro de Museus e da Fundação Nacional das Artes – 2014-2019) e com o Centro de Memória-Unicamp, orgulhosamente apresentamos à Limeira e região este espaço virtual de acesso às memórias e identidades plurais construídas por meio da cultura material.",
-		api: "https://www.limeira.sp.gov.br/museu/wp-json/tainacan/v2",
-	},
-	{
 		id: "museu-casa-da-princesa",
 		title: "Museu Casa da Princesa",
 		link: "https://museusibramgoias.acervos.museus.gov.br/museu-casa-da-princesa/",
@@ -146,15 +137,6 @@ export const museums: Museum[] = [
 		api: "https://museucasadahera.acervos.museus.gov.br/wp-json/tainacan/v2",
 	},
 	{
-		id: "museu-casa-historica-de-alcantara",
-		title: "Museu Casa Histórica de Alcântara",
-		link: "https://museucasahistoricadealcantara.acervos.museus.gov.br/acervo/",
-		url: "museu/museu-casa-historica-de-alcantara",
-		description:
-			"O sobrado nº7 que hoje é sede do Museu Casa Histórica de Alcântara atravessou seus quase dois séculos de existência adaptando-se às guinadas da história. Trata-se de parte de um conjunto de três sobrados construídos, segundo relatos de cronistas, no final do século XVIII e início do século XIX.",
-		api: "https://museucasahistoricadealcantara.acervos.museus.gov.br/wp-json/tainacan/v2",
-	},
-	{
 		id: "anais-3o-congresso-internacional-povos-indigenas-da-america-latina-cipial",
 		title:
 			"Anais 3º Congresso Internacional Povos Indígenas da América Latina (CIPIAL)",
@@ -255,15 +237,6 @@ export const museums: Museum[] = [
 		api: "https://museudascoisasbanais.com.br/acervo/wp-json/tainacan/v2",
 	},
 	{
-		id: "ecomuseu-delta-do-parnaiba",
-		title: "Ecomuseu Delta do Parnaíba",
-		link: "https://repositoriomude.com.br/",
-		url: "museu/ecomuseu-delta-do-parnaiba",
-		description:
-			"Um repositório com um acervo singular, resultado de estudos e intervenções realizados por docentes e discentes do Programa de Pós-graduação em Artes, Patrimônio e Museologia da Universidade Federal do Piauí, Museu da Vila, em parceria com a Associação de Moradores do Bairro Coqueiro da Praia. Usamos metodologias participativas e colaborativas associadas à história oral, etnografia, fotografia, cinema documental, projetos de natureza ação, materializados em suportes e linguagens diversas, que nos permitem preservar, pesquisar, documentar e comunicar (processo museológico), em uma perspectiva comparada, transdisciplinar, multiprofissional, especificidades das artes, patrimônio cultural e museologia e inovação social,  modos de saber-fazer de comunidades que habitam a Área de Proteção Ambiental Delta do Parnaíba e o vasto território do Estado do Piauí.",
-		api: "https://repositoriomude.com.br/wp-json/tainacan/v2",
-	},
-	{
 		id: "museologia-na-ufrgs-trajetorias-e-memorias",
 		title: "Museologia na UFRGS: trajetórias e memórias",
 		link: "https://memoriamslufrgs.online/tainacan/",
@@ -279,15 +252,6 @@ export const museums: Museum[] = [
 		description:
 			"Equipamento Cultural do Instituto de Artes da Universidade Federal do Rio Grande do Sul, a Pinacoteca Barão de Santo Ângelo é responsável pela conservação, restauração, ampliação e divulgação do patrimônio artístico e documental do Instituto, bem como pelo intercâmbio com a produção artística contemporânea.",
 		api: "https://www.ufrgs.br/acervopbsa/wp-json/tainacan/v2",
-	},
-	{
-		id: "banco-de-imagens-e-efeitos-visuais",
-		title: "Banco de Imagens e Efeitos Visuais",
-		link: "https://www.ufrgs.br/biev/",
-		url: "museu/banco-de-imagens-e-efeitos-visuais",
-		description:
-			"O Banco de Imagens e Efeitos Visuais/BIEV utiliza tecnologias digitais para construir coleções etnográficas há mais de 20 anos. Aproveite.",
-		api: "https://www.ufrgs.br/biev/wp-json/tainacan/v2",
 	},
 	{
 		id: "acervo-museologia-ufsc",
@@ -318,15 +282,6 @@ export const museums: Museum[] = [
 		api: "https://redehumanizasus.net/wp-json/tainacan/v2",
 	},
 	{
-		id: "fundacao-nacional-das-artes-funarte",
-		title: "Fundação Nacional das Artes (FUNARTE)",
-		link: "https://www.funarte.gov.br/colecoes/",
-		url: "museu/fundacao-nacional-das-artes-funarte",
-		description:
-			"Criada em 1975, a Fundação Nacional de Artes – Funarte é o órgão do Governo Federal brasileiro cuja missão é promover e incentivar a produção, a prática, o desenvolvimento e a difusão das artes no país. É responsável pelas políticas públicas federais de estímulo à atividade produtiva artística brasileiras; e atua para que a população possa cada vez mais usufruir das artes.",
-		api: "https://www.funarte.gov.br/wp-json/tainacan/v2",
-	},
-	{
 		id: "museu-do-indio-funai",
 		title: "Museu do Índio (FUNAI)",
 		link: "https://museudoindio.tainacan.org/",
@@ -343,23 +298,6 @@ export const museums: Museum[] = [
 		description:
 			"O acervo do MASC está agora disponível para pesquisas online. As obras podem ser encontradas através de diversos critérios de busca, e a imagens são de uso livre para pesquisas acadêmicas e uso não comercial. Abaixo o link de acesso à página inicial do acervo, boa visita!",
 		api: "https://aplicacoes.fcc.sc.gov.br/wpmasc/wp-json/tainacan/v2",
-	},
-	{
-		id: "bibliotheca-publica-pelotense",
-		title: "Bibliotheca Pública Pelotense",
-		link: "https://museuhistoricobpp.com.br/",
-		url: "museu/bibliotheca-publica-pelotense",
-		description: "texto descrevendo o local",
-		api: "https://museuhistoricobpp.com.br/wp-json/tainacan/v2",
-	},
-	{
-		id: "biblioteca-digital-iyengariana",
-		title: "Biblioteca Digital: Iyengariana",
-		link: "https://iyengariana.org/",
-		url: "museu/biblioteca-digital-iyengariana",
-		description:
-			"Iyengariana é uma biblioteca digital especializada em documentos digitais sobre o método de Yoga criado por B.K.S. Iyengar. O objetivo é agregar conteúdos sobre a metodologia recolhidos de diferentes fontes de informação como forma de facilitar a pesquisa e a disseminação de informações relacionadas ao método.",
-		api: "https://iyengariana.org/wp-json/tainacan/v2",
 	},
 	{
 		id: "biblioteca-dr-alceu-magnanini-associacao-amigos-do-parque-parque-nacional-da-tijuca",
@@ -381,15 +319,6 @@ export const museums: Museum[] = [
 		api: "https://acervo.santodaime.org/wp-json/tainacan/v2",
 	},
 	{
-		id: "escola-da-cidade",
-		title: "Escola da Cidade",
-		link: "https://escoladacidade.org/bau/",
-		url: "museu/escola-da-cidade",
-		description:
-			"Baú é um arquivo em permanente construção de todo o conhecimento produzido na Escola da Cidade. Organizado como um programa de estágios do Núcleo de Comunicação da Escola da Cidade, o Baú é um arquivo de documentação audiovisual gerido pelos alunos e tem como objetivo abrir as discussões sobre arquitetura e suas fronteiras urbanas para além dos limites da universidade. Seu objetivo consiste em captar, organizar e publicar de forma clara e envolvente a produção dos cursos e disciplinas, disponibilizando esses materiais numa plataforma aberta de pesquisa e referência, além de oferecer um momento para discussão das questões da visualidade na arquitetura, incentivando produções autorais dos alunos participantes.",
-		api: "https://escoladacidade.org/bau/wp-json/tainacan/v2",
-	},
-	{
 		id: "museu-das-comunicacoes-e-humanidades-oi-futuro",
 		title: "Museu das Comunicações e Humanidades – Oi Futuro",
 		link: "https://acervo.oifuturo.org.br/",
@@ -397,15 +326,6 @@ export const museums: Museum[] = [
 		description:
 			"O Musehum, Museu das Comunicações e Humanidades, é uma evolução do Museu das Telecomunicações, em atividade há 13 anos, que teve suas instalações totalmente remodeladas para contar a história do desenvolvimento tecnológico das comunicações a partir das relações humanas.",
 		api: "https://acervo.oifuturo.org.br/wp-json/tainacan/v2",
-	},
-	{
-		id: "repositorio-do-krav-maga",
-		title: "Repositório do Krav-Maga",
-		link: "https://rep.bukangoiania.com.br/",
-		url: "museu/repositorio-do-krav-maga",
-		description:
-			"Este é um repositório de websites de instrutores da BUKAN no Brasil e no mundo.",
-		api: "https://rep.bukangoiania.com.br/wp-json/tainacan/v2",
 	},
 	{
 		id: "unipacfupac",
@@ -448,7 +368,6 @@ export function getMuseumById(id: string): Museum | null {
 }
 
 export const legacyIndexToId: Record<number, string> = {
-	0: "major-jose-levy-sobrinho",
 	1: "museu-casa-da-princesa",
 	2: "museu-casa-benjamin-constant",
 	3: "museu-da-inconfidencia",
@@ -464,7 +383,6 @@ export const legacyIndexToId: Record<number, string> = {
 	13: "museu-victor-meirelles",
 	14: "museu-villa-lobos",
 	15: "museu-casa-da-hera",
-	16: "museu-casa-historica-de-alcantara",
 	17: "anais-3-congresso-internacional-povos-indigenas-da-america-latina-cipial",
 	18: "casa-de-cultura-da-america-latina-cal",
 	19: "covid-19-unb-em-acao",
@@ -476,23 +394,16 @@ export const legacyIndexToId: Record<number, string> = {
 	27: "museu-de-antropologia-da-ufg",
 	28: "museologia-virtualgraduacao-em-museologia",
 	29: "coisas-banais",
-	30: "ecomuseu-delta-do-parnaiba",
 	32: "museologia-na-ufrgs-trajetorias-e-memorias",
 	33: "pinacoteca-barao-de-santo-angelo",
-	34: "banco-de-imagens-e-efeitos-visuais",
 	35: "acervo-museologia-ufsc",
 	36: "espaco-neabi-grajau",
 	37: "acervo-digital-de-humanizacao-da-rede-humaniza-sus-ministerio-da-saude",
-	38: "fundacao-nacional-das-artes-funarte",
 	39: "museu-do-indio-funai",
 	40: "museu-de-arte-de-santa-catarina-masc",
-	41: "bibliotheca-publica-pelotense",
-	42: "biblioteca-digital-iyengariana",
 	43: "biblioteca-dr-alceu-magnanini-associacao-amigos-do-parque-parque-nacional-da-tijuca",
 	44: "centro-de-documentacao-e-memoria-do-santo-daime-cedoc",
-	45: "escola-da-cidade",
 	46: "museu-das-comunicacoes-e-humanidades-oi-futuro",
-	47: "repositorio-do-krav-maga",
 	48: "unipacfupac",
 	50: "centro-espirita-serapiao-ribeiro",
 	51: "san-diego-state-university-fake-news-toolkit",
