@@ -215,8 +215,7 @@ export interface Collection {
   default_orderby?: CollectionDefaultOrderby;
   /** Default order for items in this collection. ASC or DESC */
   default_order?: string;
-  /** Default number of items shown per page in the public items listing of this collection. */
-  default_per_page?: number;
+  default_per_page?: number | string;
   /** List of collection properties that will be displayed in the table view */
   default_displayed_metadata?: CollectionDefaultDisplayedMetadata;
   /** Collection default visualization mode */

@@ -215,6 +215,7 @@
 	},
 	"patchProperties": {
 		"collection": {
+			"default_per_page": { "type": ["integer", "string"] },
 			"order": { "type": ["string", "integer", "null"] },
 			"default_metadata_section_properties": {
 				"type": ["object", "string", "array"]

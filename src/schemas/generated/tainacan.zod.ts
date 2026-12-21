@@ -380,7 +380,7 @@ export const Collection = zod.object({
 
 }).describe('Default property that items in this collections will be ordered by')]).optional().describe('Default property that items in this collections will be ordered by'),
   "default_order": zod.string().optional().describe('Default order for items in this collection. ASC or DESC'),
-  "default_per_page": zod.number().optional().describe('Default number of items shown per page in the public items listing of this collection.'),
+  "default_per_page": zod.union([zod.number(),zod.string()]).optional(),
   "default_displayed_metadata": zod.union([zod.array(zod.unknown()).describe('List of collection properties that will be displayed in the table view'),zod.looseObject({
 
 }).describe('List of collection properties that will be displayed in the table view'),zod.string().describe('List of collection properties that will be displayed in the table view')]).optional().describe('List of collection properties that will be displayed in the table view'),
@@ -459,7 +459,7 @@ export const Collections = zod.array(zod.object({
 
 }).describe('Default property that items in this collections will be ordered by')]).optional().describe('Default property that items in this collections will be ordered by'),
   "default_order": zod.string().optional().describe('Default order for items in this collection. ASC or DESC'),
-  "default_per_page": zod.number().optional().describe('Default number of items shown per page in the public items listing of this collection.'),
+  "default_per_page": zod.union([zod.number(),zod.string()]).optional(),
   "default_displayed_metadata": zod.union([zod.array(zod.unknown()).describe('List of collection properties that will be displayed in the table view'),zod.looseObject({
 
 }).describe('List of collection properties that will be displayed in the table view'),zod.string().describe('List of collection properties that will be displayed in the table view')]).optional().describe('List of collection properties that will be displayed in the table view'),

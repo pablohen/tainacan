@@ -4019,8 +4019,10 @@
             "description": "Default order for items in this collection. ASC or DESC"
           },
           "default_per_page": {
-            "type": "integer",
-            "description": "Default number of items shown per page in the public items listing of this collection."
+            "type": [
+              "integer",
+              "string"
+            ]
           },
           "default_displayed_metadata": {
             "type": [
