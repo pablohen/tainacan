@@ -171,7 +171,7 @@ export const museums: Museum[] = [
 		url: "museu/memoria-das-exposicoes-graduacao-em-museologia",
 		description:
 			"Espaço experimental de ensino online, propõe disponibilizar produtos desenvolvidos por estudantes e professores, no âmbito do projeto MEMÓRIA DO CURSO DE MUSEOLOGIA DA UnB. Ressalta-se a importância de promover a reflexão sobre a memória institucional, ao mesmo tempo que são produzidas as atividades culturais.",
-		api: "https://www.exposicoesdamuseologia.fci.unb.br/wp-json/tainacan/v2",
+		api: "https://www.exposicoesdamuseologia.fci.unb.br/index.php/wp-json/tainacan/v2",
 	},
 	{
 		id: "sala-de-situacao-da-faculdade-de-saude-coletiva",
