@@ -15,6 +15,7 @@ export function MuseumQueryErrorBanner({
 	return (
 		<Banner
 			status="error"
+			role="alert"
 			title={title}
 			description={description}
 			container="card"

@@ -23,27 +23,27 @@
 		"biome:lint": "biome lint ."
 	},
 	"dependencies": {
-		"@astryxdesign/core": "^0.6.2",
-		"@astryxdesign/theme-neutral": "^0.6.2",
-		"@stylexjs/stylex": "0.19.1",
-		"@tanstack/react-query": "^5.103.1",
-		"axios": "^1.20.0",
-		"next": "16.3.5",
-		"nuqs": "^2.10.1",
-		"react": "^19.3.0",
-		"react-dom": "^19.3.0",
+		"@astryxdesign/core": "^0.7.32",
+		"@astryxdesign/theme-neutral": "^0.7.32",
+		"@stylexjs/stylex": "0.19.2",
+		"@tanstack/react-query": "^5.108.9",
+		"axios": "^1.22.0",
+		"next": "16.5.3",
+		"nuqs": "^2.10.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"use-debounce": "^10.1.1",
-		"zod": "^4.6.5"
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@astryxdesign/cli": "^0.6.2",
-		"@biomejs/biome": "2.5.14",
-		"@tanstack/react-query-devtools": "^5.103.1",
-		"@types/node": "^26.6.2",
-		"@types/react": "^19.3.0",
-		"lefthook": "^2.1.14",
-		"orval": "^8.35.0",
-		"typescript": "^7.0.2",
-		"vitest": "^5.0.1"
+		"@astryxdesign/cli": "^0.7.32",
+		"@biomejs/biome": "2.6.11",
+		"@tanstack/react-query-devtools": "^5.108.9",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"lefthook": "^2.3.3",
+		"orval": "^8.55.0",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2"
 	}
 }

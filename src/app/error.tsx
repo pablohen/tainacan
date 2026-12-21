@@ -22,6 +22,7 @@ export default function ErrorPage({
 			<VStack gap={4} maxWidth={448} hAlign="center">
 				<Banner
 					status="error"
+					role="alert"
 					title="Algo deu errado!"
 					description={error.message || "Ocorreu um erro inesperado."}
 					container="card"

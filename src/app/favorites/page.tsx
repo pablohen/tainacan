@@ -174,6 +174,7 @@ function FavoritesContent() {
 						<Center minHeight={200}>
 							<Banner
 								status="info"
+								role="status"
 								title="Nenhum resultado encontrado"
 								description="Nenhum favorito corresponde à sua busca. Tente usar outros termos."
 								container="card"
@@ -185,6 +186,7 @@ function FavoritesContent() {
 				<Center minHeight={200}>
 					<Banner
 						status="info"
+						role="status"
 						title="Nenhum favorito ainda"
 						description="Explore os museus e adicione itens aos seus favoritos clicando no ícone de coração."
 						container="card"

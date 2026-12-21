@@ -1,8 +1,5 @@
 export type TainacanApiErrorCode =
-	| "network"
-	| "http"
-	| "validation"
-	| "museum_not_found";
+	"network" | "http" | "validation" | "museum_not_found";
 
 export class TainacanApiError extends Error {
 	readonly code: TainacanApiErrorCode;

@@ -11,7 +11,8 @@
 			"**",
 			"!!**/src/schemas/generated",
 			"!!**/src/services/generated",
-			"!!**/vendor"
+			"!!**/vendor",
+			"!**/*.md"
 		]
 	},
 	"formatter": {
@@ -23,7 +24,7 @@
 		"rules": {
 			"preset": "recommended",
 			"nursery": {
-				"useSortedClasses": {
+				"useTailwindSortedClasses": {
 					"level": "warn",
 					"fix": "unsafe"
 				}
