@@ -6,6 +6,7 @@ export default function MuseumNotFoundPage() {
 		<Center minHeight={240}>
 			<Banner
 				status="error"
+				role="alert"
 				title="Museu não encontrado"
 				description="O museu que você está procurando não existe."
 				container="card"

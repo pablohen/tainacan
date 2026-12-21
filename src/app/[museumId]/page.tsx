@@ -358,6 +358,7 @@ function MuseumContent({ museumId }: { museumId: string }) {
 				) : (
 					<Banner
 						status="info"
+						role="status"
 						title="Nenhum item encontrado"
 						description={
 							search || countActiveFilters(filters) > 0

@@ -9,6 +9,7 @@ export default function NotFound() {
 			<VStack gap={4} maxWidth={448} hAlign="center">
 				<Banner
 					status="warning"
+					role="alert"
 					title="Item não encontrado"
 					description="O item que você está procurando não existe ou foi removido."
 					container="card"
