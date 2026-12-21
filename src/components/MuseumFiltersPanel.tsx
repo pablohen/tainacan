@@ -229,7 +229,8 @@ export function MuseumFiltersPanel({
 					if (family === "options") {
 						return (
 							<OptionsFilterControl
-								key={filter.id}
+								// Collections can share a filter, but not its loading state.
+								key={`${museumId}:${collectionId}:${filter.id}`}
 								museumId={museumId}
 								collectionId={collectionId}
 								filter={filter}
