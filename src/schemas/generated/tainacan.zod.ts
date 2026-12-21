@@ -42,7 +42,7 @@ export const Item = zod.object({
 
 }).describe('Document display options'),zod.string().describe('Document display options')]).optional().describe('Document display options'),
   "document_content_index": zod.string().optional().describe('Document content for search'),
-  "document_mimetype": zod.string().optional().describe('Document MIME type'),
+  "document_mimetype": zod.union([zod.string().describe('Document MIME type'),zod.boolean().describe('Document MIME type')]).optional().describe('Document MIME type'),
   "document_as_html": zod.string().optional().describe('Rendered document HTML'),
   "_thumbnail_id": zod.union([zod.number().describe('Thumbnail attachment ID'),zod.string().describe('Thumbnail attachment ID')]).optional().describe('Thumbnail attachment ID'),
   "thumbnail": zod.looseObject({
@@ -96,7 +96,7 @@ export const Items = zod.object({
 
 }).describe('Document display options'),zod.string().describe('Document display options')]).optional().describe('Document display options'),
   "document_content_index": zod.string().optional().describe('Document content for search'),
-  "document_mimetype": zod.string().optional().describe('Document MIME type'),
+  "document_mimetype": zod.union([zod.string().describe('Document MIME type'),zod.boolean().describe('Document MIME type')]).optional().describe('Document MIME type'),
   "document_as_html": zod.string().optional().describe('Rendered document HTML'),
   "_thumbnail_id": zod.union([zod.number().describe('Thumbnail attachment ID'),zod.string().describe('Thumbnail attachment ID')]).optional().describe('Thumbnail attachment ID'),
   "thumbnail": zod.looseObject({

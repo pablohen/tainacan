@@ -113,7 +113,7 @@ export interface Item {
   /** Document content for search */
   document_content_index?: string;
   /** Document MIME type */
-  document_mimetype?: string;
+  document_mimetype?: string | boolean;
   /** Rendered document HTML */
   document_as_html?: string;
   /** Thumbnail attachment ID */

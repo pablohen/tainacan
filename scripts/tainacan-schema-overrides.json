@@ -59,7 +59,7 @@
 					"description": "Document content for search"
 				},
 				"document_mimetype": {
-					"type": "string",
+					"type": ["string", "boolean"],
 					"description": "Document MIME type"
 				},
 				"document_as_html": {
