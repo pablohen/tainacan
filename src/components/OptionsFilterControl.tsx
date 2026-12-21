@@ -2,9 +2,9 @@
 
 import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
-import { Tokenizer } from "@astryxdesign/core/Tokenizer";
+import { Tokenizer, type TokenizerHandle } from "@astryxdesign/core/Tokenizer";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { facetLabelQueryKey } from "@/hooks/useActiveFacetLabels";
 import { fetchFacetOptions } from "@/services/facets";
 import type { TainacanFilter } from "@/types/tainacan";
@@ -64,6 +64,8 @@ function FacetTokenizer({
 	const queryClient = useQueryClient();
 	const [status, setStatus] = useState<FacetSourceStatus>("ready");
 	const withCounts = shouldCountFacetItems(itemCount);
+	const tokenizer = useRef<TokenizerHandle>(null);
+	const typedText = useRef("");
 
 	// A new source reloads on focus, so it must only change with its inputs.
 	const searchSource = useMemo(
@@ -88,6 +90,7 @@ function FacetTokenizer({
 
 	return (
 		<Tokenizer
+			handleRef={tokenizer}
 			label={filter.name}
 			placeholder="Buscar valores..."
 			size="sm"
@@ -105,6 +108,13 @@ function FacetTokenizer({
 				status === "error" ? { type: "error", message: LOAD_ERROR } : undefined
 			}
 			searchSource={searchSource}
+			onChangeQuery={(text) => {
+				typedText.current = text;
+			}}
+			onFocus={() => {
+				// On focus the typeahead only reloads an empty field by itself.
+				if (status === "error" && typedText.current) tokenizer.current?.open();
+			}}
 			value={selected}
 			renderItem={(item) => <FacetOptionRow item={item} />}
 			onChange={(items) => {
